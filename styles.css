@@ -468,10 +468,11 @@ body[data-game="morpion"] {
 .ttt-solo-opts { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
 .ttt-solo-opts .opt-label { font-family: "Caveat", cursive; font-size: 1.4rem; font-weight: 700; color: var(--red); }
 .ttt-solo-opts .seg { flex: 1; }
-.ttt-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; padding: 0; overflow: hidden; }
-.ttt-score .sc { display: flex; align-items: center; gap: 8px; padding: 6px 14px; }
+.ttt-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; padding: 0; overflow: hidden; }
+.ttt-score .sc { display: flex; align-items: center; gap: 6px; padding: 6px 10px; min-width: 0; }
+.ttt-score .sc span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ttt-score .sc.op { flex-direction: row-reverse; text-align: right; }
-.ttt-score .sc.nul { flex-direction: column; justify-content: center; gap: 0; padding: 4px 18px; border-inline: 2px dashed var(--pen); color: var(--muted); }
+.ttt-score .sc.nul { flex-direction: column; justify-content: center; gap: 0; padding: 4px 12px; border-inline: 2px dashed var(--pen); color: var(--muted); }
 .ttt-score .sc span { font-family: "Caveat", cursive; font-size: 1.3rem; font-weight: 600; line-height: 1; color: var(--muted); }
 .ttt-score .sc b { font-family: "Caveat", cursive; font-size: 3rem; font-weight: 700; line-height: .9; margin-inline-start: auto; color: var(--pen); }
 .ttt-score .sc.op b { margin-inline-start: 0; margin-inline-end: auto; }
