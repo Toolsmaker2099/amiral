@@ -632,6 +632,10 @@ body[data-game="memory"] { background: linear-gradient(160deg, #ffe7a3, #ffc4d8 
 .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; width: min(100%, 350px); }
 .mc { position: relative; aspect-ratio: 1 / 1.08; padding: 0; border: 0; background: none; cursor: pointer; perspective: 600px; border-radius: 16px; }
 .mc:disabled { cursor: default; }
+.mem-grid.big { grid-template-columns: repeat(6, 1fr); gap: 6px; width: min(100%, 420px); }
+.mem-grid.big .mc { border-radius: 11px; }
+.mem-grid.big .mc .face, .mem-grid.big .mc .back { border-radius: 11px; border-width: 2px; }
+.mem-grid.big .mc .face { font-size: clamp(1.1rem, 5.6vw, 1.7rem); }
 .mc .face, .mc .back { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .42s cubic-bezier(.3, 1.3, .5, 1); display: grid; place-items: center; }
 .mc .back { background: radial-gradient(circle at 30% 25%, #ffd0e0 0 14%, transparent 15%), radial-gradient(circle at 70% 70%, #c9b8ff 0 12%, transparent 13%), linear-gradient(145deg, #ff8fab, #ff5d85); border: 3px solid #fff; box-shadow: 0 5px 0 rgba(59, 42, 90, .2); }
 .mc .face { background: #fff; transform: rotateY(180deg); font-size: clamp(2rem, 10vw, 3rem); border: 3px solid #fff; box-shadow: 0 5px 0 rgba(59, 42, 90, .2); }

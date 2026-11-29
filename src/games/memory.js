@@ -36,18 +36,23 @@ export default {
   id: 'memory', theme: 'memory', rules, solo: 'ai',
   title: ['Me', 'mory'], tagline: 'Retrouvez les paires',
   levels: [{ id: 'easy', label: 'Facile' }, { id: 'medium', label: 'Moyen' }, { id: 'hard', label: 'Fort' }], defaultLevel: 'medium',
+  options: [{ id: 'big', label: 'Grande grille', hint: '36 cartes, 18 paires au lieu de 10 : bien plus difficile.' }],
   aiMove, observe,
   aiDelay: v => (v.mismatch ? 1500 : 750),
   reset() { known = new Map(); lockUntil = 0; lockSig = ''; clearTimeout(timer); },
   mount(stage, a) {
     api = a;
-    stage.innerHTML = '<div class="mem-pairs" data-r="pairs"></div><div class="mem-grid">' +
-      Array.from({ length: 20 }, (_, i) => `<button type="button" class="mc" data-i="${i}" aria-label="Carte ${i + 1}"><span class="face"></span><span class="back"></span></button>`).join('') + '</div>';
-    cards = [...stage.querySelectorAll('.mc')];
+    stage.innerHTML = '<div class="mem-pairs" data-r="pairs"></div><div class="mem-grid"></div>';
     stage.addEventListener('click', e => { const b = e.target.closest('.mc'); if (b && !b.disabled) api.play({ i: +b.dataset.i }); });
   },
   render(stage, v, ctx) {
     lastCtx = ctx; lastV = v;
+    const grid = stage.querySelector('.mem-grid');
+    if (cards.length !== v.cards.length) {      // grille normale (20 cartes) ou grande (36)
+      grid.innerHTML = v.cards.map((_, i) => `<button type="button" class="mc" data-i="${i}" aria-label="Carte ${i + 1}"><span class="face"></span><span class="back"></span></button>`).join('');
+      cards = [...grid.querySelectorAll('.mc')];
+      grid.classList.toggle('big', v.cards.length > 20);
+    }
     // Deux cartes différentes restent visibles un instant, puis se retournent.
     const sig = v.mismatch ? v.flip.join(',') + ':' + v.pairs.join(',') : '';
     if (sig && sig !== lockSig) { lockSig = sig; lockUntil = Date.now() + 1300; clearTimeout(timer); timer = setTimeout(() => api.rerender(), 1320); }
