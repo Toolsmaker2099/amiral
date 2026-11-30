@@ -4,5 +4,7 @@ import { dames } from './dames.js';
 import { mastermind } from './mastermind.js';
 import { memory } from './memory.js';
 import { pendu } from './pendu.js';
-export const RULES = { c4, dames, mastermind, memory, pendu };
+import { des } from './des.js';
+import { dominos } from './dominos.js';
+export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos };
 export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup'] };

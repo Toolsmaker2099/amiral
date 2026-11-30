@@ -15,7 +15,7 @@ const CORS = {
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', ...CORS } });
 
-const GAMES = ['c4', 'dames', 'mastermind', 'memory', 'pendu'];
+const GAMES = ['c4', 'dames', 'mastermind', 'memory', 'pendu', 'des', 'dominos'];
 
 // Codes sans caractères ambigus (pas de 0/O, 1/I/L).
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';

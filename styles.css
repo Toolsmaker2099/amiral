@@ -998,3 +998,81 @@ body[data-game="sudoku"] { background: #f4efe3; }
 .sdk-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .sdk-actions .btn { flex: 1 1 28%; padding: 9px 6px; font-size: .85rem; }
 .sdk-help { margin: 0; text-align: center; font-size: .8rem; color: #5d6a85; }
+
+/* ---------- Dés menteurs : taverne ---------- */
+body[data-game="des"] { background: radial-gradient(70% 50% at 50% 0%, #5b1f25 0%, transparent 75%), #2a0f12; }
+.theme-des { --ink: #f7e9d2; --muted: #d2b89a; --brass: #e7b34a; --on-brass: #2a0f12; --line: rgba(247, 233, 210, .25); --plate: rgba(0, 0, 0, .28); color: var(--ink); }
+.theme-des .brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; text-transform: none; letter-spacing: .01em; }
+.theme-des .brand h1 span { color: #e7b34a; }
+.theme-des .brand small { font-family: "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: #d2b89a; }
+.theme-des .btn { background: rgba(0, 0, 0, .3); border: 1px solid rgba(247, 233, 210, .35); color: var(--ink); border-radius: 999px; }
+.theme-des .btn.primary { background: #e7b34a; color: #2a0f12; border-color: #e7b34a; font-weight: 700; }
+.theme-des .btn:disabled { opacity: .4; }
+.de-table { display: flex; flex-direction: column; gap: 14px; align-items: center; padding: 10px 4px 20px; }
+.de-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.de-label { font-size: .9rem; color: #d2b89a; }
+.de-dice { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 48px; }
+.de-die { width: 46px; height: 46px; border-radius: 10px; background: #fbf4e4; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 6px; box-shadow: 0 3px 0 #b9ab8a, 0 6px 10px rgba(0, 0, 0, .45); }
+.de-die i { place-self: center; width: 7px; height: 7px; border-radius: 50%; }
+.de-die i.on { background: #1b1b1b; }
+.de-die[aria-label="dé 1"] i.on { background: #c8202f; width: 10px; height: 10px; }
+.de-die.back { background: repeating-linear-gradient(45deg, #7a2a2f 0 6px, #5b1f25 6px 12px); box-shadow: 0 3px 0 #38120f, 0 6px 10px rgba(0, 0, 0, .45); }
+.de-die.hit { outline: 3px solid #e7b34a; outline-offset: 2px; }
+.de-die.mini { width: 24px; height: 24px; border-radius: 5px; padding: 3px; display: inline-grid; vertical-align: middle; box-shadow: 0 2px 0 #b9ab8a; }
+.de-die.mini i { width: 3.5px; height: 3.5px; }
+.de-mid { min-height: 96px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.de-bid small { display: block; color: #d2b89a; font-size: .85rem; }
+.de-bid b { font: 800 2.1rem Georgia, serif; color: #e7b34a; display: inline-flex; align-items: center; gap: 8px; }
+.de-reveal { display: flex; flex-direction: column; gap: 4px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(231, 179, 74, .5); border-radius: 12px; padding: 10px 14px; }
+.de-lost { color: #ff9f8a; font-weight: 700; }
+.de-ctl { width: min(100%, 380px); display: flex; flex-direction: column; gap: 10px; background: rgba(0, 0, 0, .28); padding: 12px; border-radius: 14px; border: 1px solid rgba(247, 233, 210, .2); }
+.de-ctl[hidden], .de-next[hidden], .de-reveal[hidden] { display: none; }
+.de-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.de-row .btn { flex: 1; }
+.de-step { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247, 233, 210, .4); background: rgba(0, 0, 0, .3); color: #f7e9d2; font-size: 1.4rem; cursor: pointer; }
+.de-q { font: 800 1.8rem Georgia, serif; min-width: 2ch; text-align: center; }
+.de-faces { display: flex; gap: 6px; justify-content: center; }
+.de-face { padding: 4px; border-radius: 12px; border: 2px solid transparent; background: none; cursor: pointer; }
+.de-face .de-die { width: 38px; height: 38px; padding: 5px; }
+.de-face.sel { border-color: #e7b34a; background: rgba(231, 179, 74, .18); }
+.de-liar { border-color: #ff7b6b; color: #ffb3a8; }
+
+/* ---------- Dominos : table de café ---------- */
+body[data-game="dominos"] { background: radial-gradient(70% 50% at 50% 0%, #1d6460 0%, transparent 75%), #0f3b3a; }
+.theme-dominos { --ink: #f4f0e4; --muted: #b8d3cf; --brass: #f0c75a; --on-brass: #0f3b3a; --line: rgba(244, 240, 228, .25); --plate: rgba(0, 0, 0, .25); color: var(--ink); }
+.theme-dominos .brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; text-transform: none; letter-spacing: .01em; }
+.theme-dominos .brand h1 span { color: #f0c75a; }
+.theme-dominos .brand small { font-family: "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: #b8d3cf; }
+.theme-dominos .btn { background: rgba(0, 0, 0, .3); border: 1px solid rgba(244, 240, 228, .35); color: var(--ink); border-radius: 999px; }
+.theme-dominos .btn.primary { background: #f0c75a; color: #0f3b3a; border-color: #f0c75a; font-weight: 700; }
+.dm-table { display: flex; flex-direction: column; gap: 12px; padding: 6px 2px 20px; }
+.dm-opp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dm-label { font-size: .9rem; color: #b8d3cf; }
+.dm-backs { display: flex; flex-wrap: wrap; gap: 3px; flex: 1; }
+.dm-stock { font-size: .85rem; color: #b8d3cf; white-space: nowrap; }
+.dm-chain-wrap { min-height: 150px; background: rgba(0, 0, 0, .2); border: 1px solid rgba(244, 240, 228, .18); border-radius: 14px; padding: 10px; display: flex; }
+.dm-chain { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; align-content: center; justify-content: center; width: 100%; }
+.dm-empty { color: #b8d3cf; font-size: .95rem; text-align: center; width: 100%; }
+.dm-tile { display: inline-flex; align-items: stretch; background: #fbf6e6; border-radius: 6px; box-shadow: 0 2px 0 #c9bf9d, 0 3px 6px rgba(0, 0, 0, .4); color: #1b1b1b; }
+.dm-tile b { width: 2px; background: #8a826a; margin: 4px 0; flex: none; }
+.dm-half { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 24px; height: 24px; padding: 2px; }
+.dm-half i { place-self: center; width: 4px; height: 4px; border-radius: 50%; }
+.dm-half i.on { background: #1b1b1b; }
+.dm-tile.dbl { flex-direction: column; }
+.dm-tile.dbl b { width: auto; height: 2px; margin: 0 4px; }
+.dm-tile.back { width: 24px; height: 26px; background: repeating-linear-gradient(45deg, #2a8a82 0 5px, #1f6f69 5px 10px); }
+.dm-tile.back b { display: none; }
+.dm-tile.mini .dm-half { width: 16px; height: 16px; }
+.dm-tile.mini .dm-half i { width: 2.5px; height: 2.5px; }
+.dm-hint { min-height: 1.3em; margin: 0; text-align: center; color: #f0c75a; font-size: .92rem; }
+.dm-hand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.dm-tile.hand { flex-direction: column; cursor: default; opacity: .55; }
+.dm-tile.hand b { width: auto; height: 2px; margin: 0 5px; }
+.dm-tile.hand .dm-half { width: 36px; height: 36px; padding: 3px; }
+.dm-tile.hand .dm-half i { width: 6px; height: 6px; }
+.dm-tile.hand.ok { opacity: 1; cursor: pointer; outline: 2px solid #f0c75a; outline-offset: 1px; }
+.dm-tile.hand.sel { transform: translateY(-6px); background: #fff3c4; }
+.dm-end { align-self: center; width: 34px; height: 44px; border-radius: 8px; border: 2px dashed #f0c75a; background: rgba(240, 199, 90, .18); color: #f0c75a; font-size: 1.2rem; cursor: pointer; animation: dmPulse 1s ease-in-out infinite; }
+@keyframes dmPulse { 50% { opacity: .5; } }
+.dm-actions { display: flex; gap: 8px; justify-content: center; }
+.dm-actions .btn[hidden] { display: none; }
