@@ -15,6 +15,10 @@ class_name = "TttRoom"
 name = "PLAY"
 class_name = "PlayRoom"
 
+[[durable_objects.bindings]]
+name = "SALON"
+class_name = "SalonRoom"
+
 # Durable Objects stockés en SQLite : disponibles sur l'offre gratuite.
 [[migrations]]
 tag = "v1"
@@ -27,3 +31,7 @@ new_sqlite_classes = ["TttRoom"]
 [[migrations]]
 tag = "v3"
 new_sqlite_classes = ["PlayRoom"]
+
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["SalonRoom"]

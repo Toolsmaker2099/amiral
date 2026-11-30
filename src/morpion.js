@@ -126,10 +126,12 @@ function build() {
     <div class="rematch-call" id="mCall" role="status" hidden>
       <span class="rematch-icon" aria-hidden="true">⚔</span>
       <span><b>Votre adversaire propose une revanche !</b><small>Acceptez pour jouer la manche suivante.</small></span>
+      <button type="button" class="btn salon-only" data-salon-refuse>Non merci</button>
     </div>
     <p class="end-note" id="mNote" hidden></p>
     <div class="ttt-actions" id="mActions" hidden>
       <button class="btn primary" id="mAgain" type="button">Rejouer</button>
+      <button class="btn salon-only" data-salon-pick type="button">Autre jeu</button>
       <button class="btn" id="mQuit" type="button" hidden>Quitter la partie</button>
     </div>
   </section>`;
@@ -396,6 +398,17 @@ function wire() {
 
 // Exposé pour le débogage dans la console.
 window.TCM = { get over() { return M.over; }, get turn() { return M.turn; }, get result() { return M.result; }, get score() { return M.score; }, get net() { return net; } };
+
+// Salon : une autre partie est lancée -> on quitte celle-ci sans bruit ; ou on y crée / rejoint la partie.
+window.addEventListener('tc:salon-park', e => {
+  if (!built || e.detail.keep === 'morpion') return;
+  if (net.watching) dropWatch();
+  if (M && M.mode === 'online') leaveOnline();
+});
+window.addEventListener('tc:salon-start', e => {
+  if (e.detail.game !== 'morpion' || !built) return;
+  if (e.detail.role === 'join') joinOnline(e.detail.code); else createOnline_();
+});
 
 /* ---------- Entrée ---------- */
 // Appelé par l'accueil de La boîte à jeux à chaque ouverture du jeu. `invite` : code reçu par lien ou QR code.

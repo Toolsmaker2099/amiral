@@ -1,5 +1,6 @@
 // La boîte à jeux : l'écran d'accueil qui lance chaque jeu.
 import { savedOnline, CODE_RE, normalizeCode } from './online.js';
+import { init as salonInit, setGames } from './salon.js';
 
 const $ = id => document.getElementById(id);
 
@@ -113,6 +114,8 @@ async function show(game, opts) {
 
 document.addEventListener('click', e => { const b = e.target.closest('.game-card[data-game]'); if (b) show(b.dataset.game); });
 window.addEventListener('tc:open', e => show(e.detail));
+setGames([['amiral', '⚓'], ['morpion', '❌'], ['c4', '🔴'], ['dames', '♟️'], ['mastermind', '🎯'], ['memory', '🧠'], ['pendu', '🔤']].map(([id, icon]) => ({ id, icon, name: NAMES[id] })));
+salonInit();
 
 // Lien d'invitation (?partie=CODE&jeu=...), partie en ligne à reprendre, sinon l'accueil.
 const params = new URLSearchParams(location.search);

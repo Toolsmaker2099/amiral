@@ -2,9 +2,11 @@
 //   POST /g/JEU                   (c4, dames, mastermind, memory, pendu) crée une partie
 //   POST /rooms, /morpion         crée une partie et renvoie son code
 //   GET  /rooms/CODE/ws, /morpion/CODE/ws   WebSocket de la partie (le Durable Object arbitre)
+//   GET  /salon/CODE/ws           WebSocket du salon (chat et propositions de jeu)
 export { GameRoom } from './room.js';
 export { TttRoom } from './ttt.js';
 export { PlayRoom } from './play.js';
+export { SalonRoom } from './salon.js';
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -30,6 +32,14 @@ export default {
 
     // Un espace par jeu : Amiral (/rooms), Morpion (/morpion) et les jeux au tour par tour (/g/JEU).
     const parts = url.pathname.split('/').filter(Boolean);
+
+    // Le salon : chat et propositions entre deux joueurs, il porte le code de leur première partie.
+    if (parts[0] === 'salon' && parts.length === 3 && parts[2] === 'ws') {
+      const code = parts[1].toUpperCase();
+      if (!CODE_RE.test(code)) return json({ error: 'Code invalide.' }, 400);
+      if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'WebSocket attendu.' }, 426);
+      return env.SALON.get(env.SALON.idFromName(code)).fetch(req);
+    }
     let ns = null, game = null, rest = [];
     if (parts[0] === 'rooms') { ns = env.ROOMS; rest = parts.slice(1); }
     else if (parts[0] === 'morpion') { ns = env.TTT; rest = parts.slice(1); }

@@ -920,3 +920,43 @@ button.mmw-hole:not(:disabled) { cursor: pointer; }
 @keyframes mmwshake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 .sq.huff .pc { box-shadow: 0 0 0 3px #ff4d4d, 0 0 14px #ff4d4d; animation: dmcan 1s ease-in-out infinite; }
 .sq.huff { cursor: pointer; }
+
+/* ---------- Salon : tchat et propositions de jeu ---------- */
+body:not(.in-salon) .salon-only { display: none !important; }
+.rematch-call.declined { display: none !important; }
+.rematch-call [data-salon-refuse] { margin-left: auto; flex: none; }
+.salon { position: fixed; right: 14px; bottom: 14px; z-index: 60; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.salon[hidden] { display: none; }
+.salon-fab { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: #1f2433; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.4); display: grid; place-items: center; margin-left: auto; }
+.salon-fab.has-new { animation: salonPulse 1.4s ease-in-out infinite; background: #3b4cca; }
+@keyframes salonPulse { 50% { transform: scale(1.1); } }
+.salon-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #ff4d4d; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+.salon-badge[hidden], .salon-bubble[hidden], .salon-panel[hidden], .salon-picker[hidden] { display: none; }
+.salon-bubble { position: absolute; right: 0; bottom: 60px; max-width: min(260px, 70vw); background: #fff; color: #111; padding: 8px 12px; border-radius: 14px 14px 4px 14px; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.35); cursor: pointer; overflow-wrap: anywhere; }
+.salon-panel { position: fixed; right: 14px; bottom: 74px; width: min(360px, calc(100vw - 28px)); height: min(70vh, 520px); display: flex; flex-direction: column; background: #151a28; color: #eef; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.55); overflow: hidden; }
+.salon-panel header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #1f2640; }
+.salon-panel h2 { margin: 0; font-size: 16px; }
+.salon-peer { display: block; font-size: 12px; opacity: .8; }
+.salon-peer::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #888; }
+.salon-peer[data-s=on]::before { background: #3ddc84; }
+.salon-peer[data-s=away]::before { background: #f5a623; }
+.salon-x { background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; padding: 4px 8px; }
+.salon-log { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.salon-msg { max-width: 82%; padding: 7px 11px; border-radius: 14px; font-size: 15px; overflow-wrap: anywhere; }
+.salon-msg.me { align-self: flex-end; background: #3b4cca; border-bottom-right-radius: 4px; }
+.salon-msg.peer { align-self: flex-start; background: #2c3350; border-bottom-left-radius: 4px; }
+.salon-sys, .salon-empty { align-self: center; font-size: 12px; opacity: .7; text-align: center; padding: 2px 8px; }
+.salon-quick { display: flex; gap: 6px; padding: 6px 10px; overflow-x: auto; }
+.salon-quick button { flex: none; border: 1px solid rgba(255,255,255,.2); background: #222a45; color: #fff; border-radius: 16px; padding: 4px 11px; font-size: 14px; cursor: pointer; }
+.salon-form { display: flex; gap: 6px; padding: 6px 10px; }
+.salon-form input { flex: 1; min-width: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: #0e1220; color: #fff; padding: 8px 10px; font-size: 16px; }
+.salon-panel footer { display: flex; gap: 6px; padding: 6px 10px 10px; }
+.salon-panel footer .btn { flex: 1; font-size: 13px; padding: 8px; }
+.salon-picker { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 70; }
+.salon-picker-box { background: #151a28; color: #eef; border-radius: 16px; padding: 16px; width: min(380px, calc(100vw - 28px)); }
+.salon-picker-box h3 { margin: 0 0 4px; } .salon-picker-box p { margin: 0 0 12px; font-size: 13px; opacity: .8; }
+.salon-games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.salon-game { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: #222a45; color: #fff; font-size: 14px; cursor: pointer; text-align: left; }
+.salon-game:disabled { opacity: .4; }
+.salon-game span { font-size: 22px; }
+.salon-none { grid-column: 1 / -1; font-size: 13px; }

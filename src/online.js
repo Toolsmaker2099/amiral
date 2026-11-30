@@ -1,8 +1,9 @@
 // Connexion au serveur de parties en ligne : création, WebSocket et reconnexion automatique.
 // Ne touche pas à l'affichage : il prévient l'interface par des rappels.
 import { SERVER_URL } from './config.js';
+import { attach as salonAttach, gameLeft as salonLeft } from './salon.js';
 
-function serverUrl() {
+export function serverUrl() {
   try { const s = JSON.parse(localStorage.getItem('tc:server')); if (s) return s; } catch {}
   return SERVER_URL;
 }
@@ -62,11 +63,12 @@ export function createOnline({ onState, onError, onStatus, game = 'amiral' }) {
     };
   }
 
-  function connect(code, token) {
+  function connect(code, token, resume = false) {
     stop();
     session.save(code, token);
     net = { code, token, retry: 0, everConnected: false, stopped: false };
     open();
+    salonAttach(code, token, { game, resume });
   }
 
   function send(m) { if (net && net.ws && net.ws.readyState === 1) { net.ws.send(JSON.stringify(m)); return true; } return false; }
@@ -101,9 +103,9 @@ export function createOnline({ onState, onError, onStatus, game = 'amiral' }) {
       return data.code;
     },
     join(code) { connect(code, session.tokenFor(code) || randomToken()); },
-    resume() { const s = session.saved(); if (s && CODE_RE.test(s.code)) { connect(s.code, s.token); return s.code; } return null; },
+    resume() { const s = session.saved(); if (s && CODE_RE.test(s.code)) { connect(s.code, s.token, true); return s.code; } return null; },
     send,
-    leave() { if (net) send({ t: 'leave' }); stop(); session.clear(); },
+    leave() { const c = net?.code; if (net) send({ t: 'leave' }); stop(); session.clear(); if (c) salonLeft(c); },
     // Reste connecté en arrière-plan (pour être prévenu d'une revanche) sans reprendre la partie à la réouverture.
     background(on) { if (!net) return; if (on) session.clear(); else session.save(net.code, net.token); },
     shareUrl(code) { return location.origin + location.pathname + '?partie=' + code + (game === 'amiral' ? '' : '&jeu=' + game); },

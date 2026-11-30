@@ -1,8 +1,10 @@
 // Alertes partagées par tous les jeux : bandeau en haut de l'écran, vibration, carillon.
 const $ = id => document.getElementById(id);
-let toastTimer = null, toastKey = null;
+let toastTimer = null, toastKey = null, muteUntil = 0;
+export const muteOpp = ms => { muteUntil = Date.now() + ms; };
 
 export function showToast({ key, kind, title, text = '', actions = [], ms = 0 }) {
+  if (key === 'opp' && Date.now() < muteUntil) return;
   clearTimeout(toastTimer); toastKey = key;
   const t = $('toast');
   t.className = 'toast plate ' + kind;

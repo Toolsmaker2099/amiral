@@ -85,10 +85,12 @@ export function createGame(P) {
       <div class="rematch-call" data-r="call" role="status" hidden>
         <span class="rematch-icon" aria-hidden="true">⚔</span>
         <span><b>Votre adversaire propose une revanche !</b><small>Acceptez pour jouer la manche suivante.</small></span>
+        <button type="button" class="btn salon-only" data-salon-refuse>Non merci</button>
       </div>
       <p class="end-note" data-r="note" hidden></p>
       <div class="gk-actions" data-r="actions" hidden>
         <button class="btn primary" data-r="again" type="button">Rejouer</button>
+        <button class="btn salon-only" data-salon-pick type="button">Autre jeu</button>
         <button class="btn" data-r="quit" type="button" hidden>Quitter la partie</button>
       </div>
     </section>`;
@@ -385,6 +387,17 @@ export function createGame(P) {
         actions: [{ label: 'Quitter', primary: true, fn: () => go(() => leaveOnline()) }, { label: 'Rester', fn: () => {} }], ms: 6000 });
     });
   }
+
+  // Salon : une autre partie est lancée -> on quitte celle-ci sans bruit ; ou on y crée / rejoint la partie.
+  window.addEventListener('tc:salon-park', e => {
+    if (!net || !M || e.detail.keep === P.id) return;
+    if (net.watching) dropWatch();
+    if (M.mode === 'online') leaveOnline();
+  });
+  window.addEventListener('tc:salon-start', e => {
+    if (e.detail.game !== P.id || !net) return;
+    if (e.detail.role === 'join') joinOnline(e.detail.code); else createOnlineGame();
+  });
 
   /* ---------- Entrée ---------- */
   return {

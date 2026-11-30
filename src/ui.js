@@ -830,5 +830,16 @@ function start(data) {
 
 start({});
 
+// Salon : une autre partie est lancée -> on quitte celle-ci sans bruit ; ou on y crée / rejoint la partie.
+window.addEventListener('tc:salon-park', e => {
+  if (e.detail.keep === 'amiral') return;
+  if (net.watching) dropWatch();
+  if (S.mode === 'online') leaveOnline();
+});
+window.addEventListener('tc:salon-start', e => {
+  if (e.detail.game !== 'amiral') return;
+  if (e.detail.role === 'join') joinOnline(e.detail.code); else createOnlineGame();
+});
+
 // Exposé pour le débogage dans la console.
 window.TC = { Engine, Match, AI, FLEET, size: () => SIZE, state: () => S };
