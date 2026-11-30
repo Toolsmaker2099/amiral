@@ -25,6 +25,7 @@ const SHELL = [
   './src/games/solitaire.js',
   './src/games/freecell.js',
   './src/games/billes.js',
+  './src/games/sudoku.js',
   './src/games/c4.js',
   './src/games/dames.js',
   './src/games/mastermind.js',

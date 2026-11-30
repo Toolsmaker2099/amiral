@@ -18,9 +18,10 @@ const SOLO = {
   solitaire: () => import('./games/solitaire.js'),
   freecell: () => import('./games/freecell.js'),
   billes: () => import('./games/billes.js'),
+  sudoku: () => import('./games/sudoku.js'),
 };
-const NAMES = { demineur: 'Démineur', solitaire: 'Solitaire', freecell: 'FreeCell', billes: 'Solitaire à billes',  hub: 'La boîte à jeux', amiral: 'Touché coulé', morpion: 'Morpion', c4: 'Puissance 4', dames: 'Dames', mastermind: 'Mastermind', memory: 'Memory', pendu: 'Pendu' };
-const THEME = { demineur: '#008080', solitaire: '#008080', freecell: '#008080', billes: '#2b1a0e',  hub: '#15112f', amiral: '#06131f', morpion: '#f7f2e2', c4: '#0c2465', dames: '#2d1c10', mastermind: '#2b180b', memory: '#ffc4d8', pendu: '#1d3a2e' };
+const NAMES = { demineur: 'Démineur', solitaire: 'Solitaire', freecell: 'FreeCell', billes: 'Solitaire à billes', sudoku: 'Sudoku',  hub: 'La boîte à jeux', amiral: 'Touché coulé', morpion: 'Morpion', c4: 'Puissance 4', dames: 'Dames', mastermind: 'Mastermind', memory: 'Memory', pendu: 'Pendu' };
+const THEME = { demineur: '#008080', solitaire: '#008080', freecell: '#008080', billes: '#2b1a0e', sudoku: '#f4efe3',  hub: '#15112f', amiral: '#06131f', morpion: '#f7f2e2', c4: '#0c2465', dames: '#2d1c10', mastermind: '#2b180b', memory: '#ffc4d8', pendu: '#1d3a2e' };
 
 // Cartes de l'accueil des jeux ajoutés par le moteur commun.
 const CARDS = [
@@ -61,8 +62,12 @@ const CARDS = [
   { id: 'billes', desc: 'Le jeu de plateau : sautez par-dessus les billes pour n\'en garder qu\'une.', art: `
     <rect width="240" height="120" fill="#3a2412"/><circle cx="120" cy="60" r="56" fill="#6b4220" stroke="#2b1a0e" stroke-width="4"/>
     ${Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => { if (!((r >= 2 && r <= 4) || (c >= 2 && c <= 4))) return ''; const x = 120 + (c - 3) * 15, y = 60 + (r - 3) * 15, empty = (r === 3 && c === 3) || (r === 1 && c === 3); return `<circle cx="${x}" cy="${y}" r="6.5" fill="#2b1a0e"/>` + (empty ? '' : `<circle cx="${x}" cy="${y}" r="5.6" fill="${(r + c) % 3 ? '#3aa8e8' : '#e8403a'}"/><circle cx="${x - 1.8}" cy="${y - 2}" r="1.6" fill="#fff" fill-opacity=".7"/>`); }).join('')).join('')}` },
+  { id: 'sudoku', desc: 'Remplissez la grille avec les chiffres de 1 à 9, sans jamais les répéter.', art: `
+    <rect width="240" height="120" fill="#f4efe3"/>
+    ${Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, (_, c) => { const v = '530070000600195000098000060800060003400803001700020006060000280000419005000080079'[r * 9 + c]; return v !== '0' ? `<text x="${60 + c * 13.5 + 6.7}" y="${r * 13 + 12}" font-size="10" font-family="Georgia,serif" text-anchor="middle" fill="#1d2a4a" font-weight="700">${v}</text>` : ''; }).join('')).join('')}
+    <g stroke="#1d2a4a" fill="none"><rect x="60" y="1" width="121.5" height="117" stroke-width="2"/>${[1, 2].map(i => `<path d="M${60 + i * 40.5} 1V118M60 ${1 + i * 39}H181.5" stroke-width="1.6"/>`).join('')}</g>` },
 ];
-const TAGS = { demineur: ['Solo'], solitaire: ['Solo'], freecell: ['Solo'], billes: ['Solo'],  c4: ['Solo', 'En ligne'], dames: ['Solo', 'En ligne'], mastermind: ['Solo', 'Duel'], memory: ['Solo', 'En ligne'], pendu: ['Solo', 'Duel'] };
+const TAGS = { sudoku: ['Solo'], demineur: ['Solo'], solitaire: ['Solo'], freecell: ['Solo'], billes: ['Solo'],  c4: ['Solo', 'En ligne'], dames: ['Solo', 'En ligne'], mastermind: ['Solo', 'Duel'], memory: ['Solo', 'En ligne'], pendu: ['Solo', 'Duel'] };
 
 const grid = document.querySelector('.hub-grid'), soon = grid.querySelector('.soon');
 for (const c of CARDS) {
