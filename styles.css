@@ -1076,3 +1076,31 @@ body[data-game="dominos"] { background: radial-gradient(70% 50% at 50% 0%, #1d64
 @keyframes dmPulse { 50% { opacity: .5; } }
 .dm-actions { display: flex; gap: 8px; justify-content: center; }
 .dm-actions .btn[hidden] { display: none; }
+
+/* ---------- Awalé : bois et graines ---------- */
+body[data-game="awale"] { background: radial-gradient(70% 50% at 50% 0%, #6b3f1d 0%, transparent 75%), #3a2212; }
+.theme-awale { --ink: #f6e7cf; --muted: #d9bf98; --brass: #e9c46a; --on-brass: #3a2212; --line: rgba(246, 231, 207, .25); --plate: rgba(0, 0, 0, .28); color: var(--ink); }
+.theme-awale .brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; text-transform: none; letter-spacing: .01em; }
+.theme-awale .brand small { font-family: "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: #d9bf98; }
+.theme-awale .btn { background: rgba(0, 0, 0, .3); border: 1px solid rgba(246, 231, 207, .35); color: var(--ink); border-radius: 999px; }
+.theme-awale .btn.primary { background: #e9c46a; color: #3a2212; border-color: #e9c46a; font-weight: 700; }
+.aw-wrap { width: min(100%, 560px); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 24px; }
+.aw-store { display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; border-radius: 14px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(246, 231, 207, .2); }
+.aw-store span { flex: 1; font-size: .95rem; color: #d9bf98; }
+.aw-store b { font: 800 1.9rem Georgia, serif; color: #e9c46a; }
+.aw-store small { font-size: .75rem; color: #d9bf98; }
+.aw-board { background: linear-gradient(180deg, #a56a35, #8b5426); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), inset 0 -4px 10px rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .5); }
+.aw-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.aw-pit { position: relative; aspect-ratio: 1 / 1.08; border-radius: 50%; border: 0; padding: 0; cursor: default; background: radial-gradient(ellipse at 50% 35%, #2e1708 0%, #4b2a12 70%, #5c3518 100%); box-shadow: inset 0 5px 10px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 255, 255, .3); color: #fff; transition: transform .15s, box-shadow .15s; }
+.aw-pit:not(:disabled):not(.op) { cursor: pointer; box-shadow: inset 0 5px 10px rgba(0, 0, 0, .65), 0 0 0 3px #e9c46a, 0 0 14px rgba(233, 196, 106, .6); }
+.aw-pit:not(:disabled):not(.op):active { transform: scale(.94); }
+.aw-seeds { position: absolute; inset: 14% 12% 22%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; pointer-events: none; }
+.aw-seeds i { width: 16%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 1px 2px rgba(0, 0, 0, .6), inset -1px -1px 2px rgba(0, 0, 0, .25); animation: awDrop .25s ease-out; }
+@keyframes awDrop { from { transform: translateY(-6px) scale(1.4); opacity: .3; } }
+.aw-seeds i.s0 { background: #e9c46a; } .aw-seeds i.s1 { background: #e76f51; } .aw-seeds i.s2 { background: #f4a261; } .aw-seeds i.s3 { background: #8ab17d; }
+.aw-n { position: absolute; left: 0; right: 0; bottom: 3%; text-align: center; font: 700 .85rem system-ui, sans-serif; color: #f6e7cf; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.aw-pit.from { box-shadow: inset 0 5px 10px rgba(0, 0, 0, .65), 0 0 0 2px rgba(255, 255, 255, .6); }
+.aw-pit.sown { background: radial-gradient(ellipse at 50% 35%, #3b1f0b 0%, #6a3d1a 70%, #7a4a22 100%); }
+.aw-pit.took { background: radial-gradient(ellipse at 50% 35%, #6d1f12 0%, #8c2f1c 80%); }
+.aw-msg { min-height: 1.3em; margin: 0; text-align: center; color: #e9c46a; font-size: .95rem; }
+.aw-help { margin: 0; text-align: center; font-size: .8rem; color: #d9bf98; line-height: 1.45; }
