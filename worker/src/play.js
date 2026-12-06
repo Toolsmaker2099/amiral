@@ -89,7 +89,8 @@ export class PlayRoom extends DurableObject {
     st.phase = 'over'; st.winner = winner;
     st.score[winner === 'draw' ? 2 : winner]++;
     // Le perdant commence la manche suivante ; après une nulle, celui qui n'avait pas commencé.
-    st.starter = winner === 'draw' ? 1 - st.starter : 1 - winner;
+    const next = this.rules.nextStarter?.(st.g);
+    st.starter = next !== undefined ? next : winner === 'draw' ? 1 - st.starter : 1 - winner;
   }
 
   async webSocketMessage(ws, raw) {

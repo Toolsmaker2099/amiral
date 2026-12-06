@@ -4,7 +4,7 @@
 // Plugin : { id, title: ['Puissance', '4'], tagline, theme, rules, solo: 'ai' | 'single',
 //            levels?: [{ id, label }], defaultLevel?, badge?(seat), aiMove?(state, level, view), aiDelay?(view),
 //            observe?(view), mount(stage, api), render(stage, view, ctx), statusText?(view, ctx),
-//            endNote?(view, ctx), singleLabels? }
+//            endNote?(view, ctx), singleLabels?, options?: [{ id, label, hint?, where?: 'solo' | 'online' }] }
 import { createOnline, CODE_RE, normalizeCode } from './online.js';
 import { showToast, hideToast, toastKeyNow, buzz, alertRematch } from './notify.js';
 import { openQr, closeQr, openScanner, copyCode, shareInvite } from './share.js';
@@ -47,7 +47,7 @@ export function createGame(P) {
         <div class="panel plate">
           <h2>Créer une partie</h2>
           <p class="level-desc">Vous recevez un code à envoyer à votre adversaire. Le score se cumule d'une manche à l'autre.</p>
-          ${(P.options || []).map(o => `<label class="check"><input type="checkbox" data-opt="${o.id}"><span>${o.label}${o.hint ? `<small>${o.hint}</small>` : ''}</span></label>`).join('')}
+          ${(P.options || []).filter(o => o.where !== 'solo').map(o => `<label class="check"><input type="checkbox" data-opt="${o.id}"><span>${o.label}${o.hint ? `<small>${o.hint}</small>` : ''}</span></label>`).join('')}
           <button class="btn primary" data-r="create" type="button">Créer la partie</button>
         </div>
         <form class="panel plate" data-r="joinForm">
@@ -77,7 +77,7 @@ export function createGame(P) {
         <div class="seg" role="radiogroup" aria-label="Niveau de l'ordinateur">
           ${P.levels.map(l => `<label><input type="radio" name="lvl-${P.id}" value="${l.id}">${l.label}</label>`).join('')}
         </div>` : ''}
-        ${(P.options || []).map(o => `<label class="check"><input type="checkbox" data-opt="${o.id}"><span>${o.label}</span></label>`).join('')}
+        ${(P.options || []).filter(o => o.where !== 'online').map(o => `<label class="check"><input type="checkbox" data-opt="${o.id}"><span>${o.label}</span></label>`).join('')}
       </div>
       <div class="gk-score plate" data-r="score" aria-live="polite"></div>
       <p class="gk-status" data-r="status" role="status"></p>

@@ -8,4 +8,4 @@ import { des } from './des.js';
 import { awale } from './awale.js';
 import { dominos } from './dominos.js';
 export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos, awale };
-export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup'] };
+export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup', 'chosen'] };

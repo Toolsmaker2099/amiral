@@ -36,7 +36,7 @@ function build(v) {
     r.append(slots, fb); rows.appendChild(r);
   }
   secret.innerHTML = '';
-  for (let j = 0; j < v.len; j++) secret.appendChild(el('mmw-hole'));
+  for (let j = 0; j < v.len; j++) { const h = el('mmw-hole', 'button'); h.type = 'button'; h.dataset.j = j; h.disabled = true; secret.appendChild(h); }
   root.querySelector('.mmw-cover').classList.remove('open');
   pal.innerHTML = '';
   for (let c = 0; c < v.colors; c++) {
@@ -63,7 +63,7 @@ function place(c, j) {
   cur[t] = c; cursor = null; api.rerender();
 }
 function shake() {
-  const r = root.querySelector('.mmw-row.active'); if (!r) return;
+  const r = root.querySelector('.mmw-row.active, .mmw-secret.active'); if (!r) return;
   r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake');
 }
 function removeLast() {
@@ -75,7 +75,8 @@ function removeLast() {
 }
 const submit = () => {
   if (!lastCtx?.interactive || cur.includes(null) || !cur.length) return;
-  const g = cur.slice(); cur = new Array(g.length).fill(null); cursor = null; api.play({ g });
+  const g = cur.slice(); cur = new Array(g.length).fill(null); cursor = null;
+  api.play(lastV.chosen && !lastV.coded ? { secret: g } : { g });
 };
 
 function onKey(e) {
@@ -92,8 +93,10 @@ export default {
   id: 'mastermind', theme: 'mastermind', rules, solo: 'single',
   title: ['Master', 'mind'], tagline: 'Percez le code secret',
   singleLabels: ['Codes trouvés', 'Échecs'],
-  defaultOptions: { positional: true },
+  defaultOptions: { positional: true, chosen: true },
   options: [
+    { id: 'chosen', where: 'online', label: 'Un joueur compose le code', hint: 'Celui qui crée la partie compose le code secret, l\'autre le cherche ; les rôles s\'échangent à chaque manche. Sinon, vous cherchez tous les deux un même code tiré au hasard.' },
+    { id: 'duo', where: 'solo', label: 'À deux : un joueur compose le code' },
     { id: 'long', label: '6 pions', hint: '8 couleurs et 12 essais, au lieu de 4 pions, 6 couleurs et 10 essais.' },
     { id: 'nodup', label: 'Doublons de couleur interdits', hint: 'Chaque couleur apparaît au plus une fois dans le code.' },
     { id: 'positional', label: 'Indices attribués à une position', hint: 'Chaque indice correspond au pion placé au même endroit. Sinon, ils sont donnés en vrac.' },
@@ -103,6 +106,7 @@ export default {
     api = a; host = stage;
     stage.innerHTML = `<div class="mmw">
       <div class="mmw-frame"><section class="mmw-board" aria-label="Plateau de jeu">
+        <p class="mmw-cap" hidden></p>
         <div class="mmw-secret" aria-label="Code secret"><div class="mmw-secret-slots"></div><div class="mmw-cover"><span>Code secret</span></div></div>
         <div class="mmw-rows"></div>
         <div class="mmw-tray">
@@ -124,7 +128,7 @@ export default {
 
     root.addEventListener('click', e => {
       if (!lastCtx?.interactive) return;
-      const p = e.target.closest('.mmw-pal'), h = e.target.closest('.mmw-row.active .mmw-hole');
+      const p = e.target.closest('.mmw-pal'), h = e.target.closest('.mmw-row.active .mmw-hole, .mmw-secret.active .mmw-hole');
       if (p) place(+p.dataset.c, null);
       else if (h) { const j = +h.dataset.j; if (cur[j] !== null) { cur[j] = null; cursor = j; } else cursor = cursor === j ? null : j; api.rerender(); }
       else if (e.target.closest('[data-r=ok]')) submit();
@@ -134,10 +138,10 @@ export default {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.mmw-pal')) { e.preventDefault(); place(+e.target.closest('.mmw-pal').dataset.c, null); }
     });
     root.addEventListener('dragstart', e => { const p = e.target.closest('.mmw-pal'); if (!p) return; e.dataTransfer.setData('text/plain', p.dataset.c); e.dataTransfer.effectAllowed = 'copy'; });
-    root.addEventListener('dragover', e => { const h = e.target.closest('.mmw-row.active .mmw-hole'); if (h) { e.preventDefault(); h.classList.add('over'); } });
+    root.addEventListener('dragover', e => { const h = e.target.closest('.mmw-row.active .mmw-hole, .mmw-secret.active .mmw-hole'); if (h) { e.preventDefault(); h.classList.add('over'); } });
     root.addEventListener('dragleave', e => e.target.closest?.('.mmw-hole')?.classList.remove('over'));
     root.addEventListener('drop', e => {
-      const h = e.target.closest('.mmw-row.active .mmw-hole'); if (!h) return;
+      const h = e.target.closest('.mmw-row.active .mmw-hole, .mmw-secret.active .mmw-hole'); if (!h) return;
       e.preventDefault(); h.classList.remove('over');
       const c = parseInt(e.dataTransfer.getData('text/plain'), 10);
       if (!isNaN(c) && c < lastV.colors) place(c, +h.dataset.j);
@@ -150,7 +154,10 @@ export default {
     const s = `${v.len}-${v.tries}-${v.colors}-${v.positional ? 1 : 0}-${v.dup ? 1 : 0}`;
     if (s !== sig) { sig = s; build(v); }
     fit();
-    const mine = v.guesses[ctx.seat] || [], composing = !!ctx.interactive && mine.length < v.tries && !ctx.over;
+    const setting = !!v.chosen && !v.coded, maker = !!v.chosen && !v.solo && ctx.seat === v.maker;
+    const guesser = v.chosen ? (v.solo ? 0 : 1 - v.maker) : ctx.seat;
+    const mine = v.guesses[guesser] || [], composing = !!ctx.interactive && !setting && mine.length < v.tries && !ctx.over;
+    const coding = !!ctx.interactive && setting && !ctx.over;
     const rows = root.querySelectorAll('.mmw-row');
     rows.forEach((r, i) => {
       const done = mine[i], active = composing && i === mine.length;
@@ -172,26 +179,37 @@ export default {
         }
       });
     });
-    // Code secret : le couvercle glisse à la fin de la manche
+    // Code secret : le couvercle glisse à la fin de la manche (ou s'ouvre pour composer le code)
     const cover = root.querySelector('.mmw-cover'), slots = root.querySelectorAll('.mmw-secret-slots .mmw-hole');
-    if (v.secret && !revealed) {
+    const box = root.querySelector('.mmw-secret');
+    box.classList.toggle('active', coding);
+    slots.forEach((h, j) => { h.disabled = !coding; h.tabIndex = coding ? 0 : -1; h.classList.toggle('sel', coding && cursor === j); h.setAttribute('aria-label', `Pion ${j + 1} du code secret`); });
+    const cap = root.querySelector('.mmw-cap');
+    cap.textContent = coding ? (v.solo ? 'Composez le code en cachette : il sera caché dès que vous validez.' : 'Composez le code que votre adversaire devra trouver.')
+      : maker && !ctx.over && !setting ? 'Votre code (votre adversaire ne le voit pas)' : '';
+    cap.hidden = !cap.textContent;
+    if (coding) { cover.classList.add('open'); slots.forEach((h, j) => setHole(h, cur[j])); revealed = false; }
+    else if (v.secret && !revealed) {
       revealed = true; cover.classList.add('open');
       v.secret.forEach((c, i) => setTimeout(() => { if (slots[i] && revealed) setHole(slots[i], c); }, 450 + i * 130));
     } else if (!v.secret) { cover.classList.remove('open'); slots.forEach(h => setHole(h, null)); revealed = false; }
     // Palette, boutons, légende
-    root.querySelectorAll('.mmw-pal').forEach(p => p.classList.toggle('used', !v.dup && composing && cur.includes(+p.dataset.c)));
+    const editing = composing || coding;
+    root.querySelectorAll('.mmw-pal').forEach(p => p.classList.toggle('used', !v.dup && editing && cur.includes(+p.dataset.c)));
     const empties = cur.filter(c => c === null).length;
-    root.querySelector('[data-r=ok]').disabled = !composing || empties > 0;
-    root.querySelector('[data-r=clear]').disabled = !composing || empties === v.len;
-    root.querySelector('.mmw-palette').classList.toggle('off', !composing);
-    root.querySelector('.mmw-status').textContent = composing ? `Essai ${mine.length + 1} sur ${v.tries} · ${empties ? plural(empties, 'pion') + ' à placer' : 'prêt à valider'}` : '';
+    const ok = root.querySelector('[data-r=ok]');
+    ok.disabled = !editing || empties > 0; ok.textContent = coding ? 'Cacher le code' : 'Valider';
+    root.querySelector('[data-r=clear]').disabled = !editing || empties === v.len;
+    root.querySelector('.mmw-palette').classList.toggle('off', !editing);
+    const left = empties ? plural(empties, 'pion') + ' à placer' : 'prêt à valider';
+    root.querySelector('.mmw-status').textContent = coding ? `Code secret · ${left}` : composing ? `Essai ${mine.length + 1} sur ${v.tries} · ${left}` : '';
     root.querySelector('.mmw-legend').innerHTML = v.positional
       ? '<span class="lg"><i class="mmw-fbh k"></i> pion bien placé</span><span class="lg"><i class="mmw-fbh w"></i> bonne couleur, mal placée</span><p>Chaque indice correspond au pion situé à la même place dans votre proposition.</p>'
       : '<span class="lg"><i class="mmw-fbh k"></i> bonne couleur, bon emplacement</span><span class="lg"><i class="mmw-fbh w"></i> bonne couleur, mauvais emplacement</span>';
     // Adversaire (duel)
     const opp = root.querySelector('.mmw-opp');
-    opp.hidden = v.solo;
-    if (!v.solo) {
+    opp.hidden = v.solo || !!v.chosen;
+    if (!opp.hidden) {
       const og = v.guesses[1 - ctx.seat] || [];
       let h = `<h3>${ctx.online ? 'Adversaire' : 'Ordinateur'}</h3>`;
       for (let r = v.tries - 1; r >= 0; r--) {
@@ -204,6 +222,21 @@ export default {
     }
   },
   statusText(v, ctx) {
+    const essais = n => `${n} essai${n > 1 ? 's' : ''}`;
+    if (v.chosen) {
+      const g = v.solo ? 0 : 1 - v.maker, n = (v.guesses[g] || []).length, maker = !v.solo && ctx.seat === v.maker;
+      if (v.solo) {
+        if (ctx.over) return v.solved[0] !== null ? `Code trouvé en ${essais(v.solved[0])} !` : 'Le code a résisté : voici la solution';
+        return !v.coded ? 'Joueur 1 : composez le code secret sans que l\'autre regarde' : `Joueur 2 : trouvez le code · essai ${n + 1} sur ${v.tries}`;
+      }
+      if (ctx.over) {
+        if (ctx.forfeit) return null;
+        return maker ? (v.solved[g] !== null ? `Votre adversaire a trouvé votre code en ${essais(v.solved[g])}` : 'Votre code a résisté !')
+          : (v.solved[g] !== null ? `Code trouvé en ${essais(v.solved[g])} !` : 'Perdu : voici le code');
+      }
+      if (!v.coded) return maker ? 'À vous de composer le code secret' : 'Votre adversaire compose le code secret…';
+      return maker ? `Votre adversaire cherche votre code · essai ${n + 1} sur ${v.tries}` : `Trouvez le code de votre adversaire · essai ${n + 1} sur ${v.tries}`;
+    }
     const mine = v.guesses[ctx.seat] || [];
     if (v.solo) {
       if (!ctx.over) return `Essai ${mine.length + 1} sur ${v.tries}`;

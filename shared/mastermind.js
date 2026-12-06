@@ -3,7 +3,10 @@
 // doublons de couleur autorisés ou non ; indices classiques ou attribués à chaque position.
 // Solo : on cherche seul. En duel : les deux joueurs cherchent le même code à tour de rôle ;
 // celui qui commence ne gagne pas d'avance : l'autre joue toujours autant d'essais que lui.
-export const optionKeys = ['positional', 'long', 'nodup'];
+// Code choisi (option `chosen` en ligne, `duo` en solo sur un même appareil) : un joueur compose
+// le code secret, l'autre le cherche. Le chercheur gagne s'il le trouve, sinon c'est le compositeur.
+// En ligne, les rôles s'échangent à chaque manche ; celui qui crée la partie compose le premier code.
+export const optionKeys = ['positional', 'long', 'nodup', 'chosen'];
 
 export const sizes = o => (o && o.long ? { len: 6, colors: 8, tries: 12 } : { len: 4, colors: 6, tries: 10 });
 // Valeurs de la partie classique, conservées pour les anciens imports.
@@ -28,14 +31,21 @@ export function positionalFeedback(secret, guess, colors = 6) {
   return pos;
 }
 const lens = s => [s.guesses[0].length, s.guesses[1].length];
+const validCode = (s, g) => Array.isArray(g) && g.length === s.len && g.every(v => Number.isInteger(v) && v >= 0 && v < s.colors) && (s.dup || new Set(g).size === s.len);
 function mover(s) {
   if (s.result) return null;
+  if (s.chosen) return s.solo ? 0 : s.secret ? 1 - s.maker : s.maker;
   if (s.solo) return 0;
   const n = lens(s);
   return n[s.starter] === n[1 - s.starter] ? s.starter : 1 - s.starter;
 }
 function judge(s) {
   const [n0, n1] = lens(s);
+  if (s.chosen) {
+    const gs = s.solo ? 0 : 1 - s.maker, mk = s.solo ? 1 : s.maker;
+    if (s.solved[gs] !== null) return { winner: gs };
+    return s.guesses[gs].length >= s.tries ? { winner: mk } : null;
+  }
   if (s.solo) {
     if (s.solved[0] !== null) return { winner: 0 };
     return n0 >= s.tries ? { winner: 1 } : null;
@@ -58,13 +68,18 @@ export const mastermind = {
   id: 'mastermind',
   create(opts = {}, { starter = 0 } = {}) {
     const { len, colors, tries } = sizes(opts), dup = !opts.nodup;
-    return { secret: makeSecret(len, colors, dup), len, colors, tries, dup, solo: !!opts.solo, positional: !!opts.positional, starter, guesses: [[], []], solved: [null, null], result: null };
+    const chosen = !!(opts.solo ? opts.duo : opts.chosen);
+    return { secret: chosen ? null : makeSecret(len, colors, dup), chosen, maker: chosen && !opts.solo ? starter : null,
+      len, colors, tries, dup, solo: !!opts.solo, positional: !!opts.positional, starter, guesses: [[], []], solved: [null, null], result: null };
   },
   toMove: mover,
+  // Code choisi en ligne : les rôles s'échangent à chaque manche, quel que soit le vainqueur.
+  nextStarter: s => (s.chosen && !s.solo ? 1 - s.maker : undefined),
   legalMoves() { return []; },
   apply(s, seat, m) {
-    if (s.result || mover(s) !== seat || !m || !Array.isArray(m.g) || m.g.length !== s.len || !m.g.every(v => Number.isInteger(v) && v >= 0 && v < s.colors)) return null;
-    if (!s.dup && new Set(m.g).size !== s.len) return null;
+    if (s.result || mover(s) !== seat || !m) return null;
+    if (s.chosen && !s.secret) return validCode(s, m.secret) ? { ...s, secret: m.secret.slice() } : null;
+    if (!validCode(s, m.g)) return null;
     if (s.guesses[seat].length >= s.tries) return null;
     const n = { ...s, guesses: [s.guesses[0].slice(), s.guesses[1].slice()], solved: s.solved.slice() };
     const fb = feedback(s.secret, m.g, s.colors);
@@ -76,5 +91,8 @@ export const mastermind = {
     return n;
   },
   outcome: s => s.result,
-  view: s => ({ guesses: s.guesses, turn: mover(s), result: s.result, solo: s.solo, positional: s.positional, tries: s.tries, len: s.len, colors: s.colors, dup: s.dup, solved: s.solved, secret: s.result ? s.secret : null }),
+  view: (s, seat) => ({ guesses: s.guesses, turn: mover(s), result: s.result, solo: s.solo, positional: s.positional, tries: s.tries, len: s.len, colors: s.colors, dup: s.dup, solved: s.solved,
+    chosen: s.chosen, maker: s.maker, coded: !!s.secret,
+    // Le code n'est montré qu'à la fin, sauf en ligne à celui qui l'a composé.
+    secret: s.result || (s.chosen && !s.solo && seat === s.maker) ? s.secret : null }),
 };

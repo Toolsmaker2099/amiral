@@ -37,7 +37,7 @@ const CARDS = [
     <rect width="240" height="120" fill="#2d1c10"/>
     ${Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => `<rect x="${56 + c * 16}" y="${r * 15 - 0}" width="16" height="15" fill="${(r + c) % 2 ? '#8a5028' : '#f0d9b0'}"/>`).join('')).join('')}
     <circle cx="104" cy="52" r="6" fill="#f4eacb"/><circle cx="136" cy="67" r="6" fill="#f4eacb"/><circle cx="120" cy="37" r="6" fill="#1b1b1b"/><circle cx="88" cy="82" r="6" fill="#1b1b1b"/><circle cx="152" cy="97" r="6" fill="#f4eacb"/>` },
-  { id: 'mastermind', desc: 'Percez le code secret de pions colorés, seul ou en duel.', art: `
+  { id: 'mastermind', desc: 'Percez le code secret de pions colorés, seul, ou composez-le pour un autre joueur.', art: `
     <rect width="240" height="120" fill="#c2905a"/><rect x="6" y="6" width="228" height="108" rx="10" fill="none" stroke="#5a371c" stroke-width="6"/>
     <rect x="52" y="12" width="136" height="24" rx="6" fill="#3d2411"/><rect x="54" y="14" width="132" height="20" rx="5" fill="#d9b85c"/>
     ${[['#d8301f', '#2362d6', '#f2c200', '#2f9e44'], ['#7d3fb0', '#d8301f', '#f08300', '#2362d6'], ['#2f9e44', '#f2c200', '#d8301f', '#12b5ae']].map((row, r) =>
