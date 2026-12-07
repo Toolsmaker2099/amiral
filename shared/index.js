@@ -6,6 +6,7 @@ import { memory } from './memory.js';
 import { pendu } from './pendu.js';
 import { des } from './des.js';
 import { awale } from './awale.js';
+import { ramses } from './ramses.js';
 import { dominos } from './dominos.js';
-export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos, awale };
+export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos, awale, ramses };
 export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup', 'chosen'] };

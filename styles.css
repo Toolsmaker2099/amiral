@@ -1107,3 +1107,32 @@ body[data-game="awale"] { background: radial-gradient(70% 50% at 50% 0%, #6b3f1d
 .aw-pit.took { background: radial-gradient(ellipse at 50% 35%, #6d1f12 0%, #8c2f1c 80%); }
 .aw-msg { min-height: 1.3em; margin: 0; text-align: center; color: #e9c46a; font-size: .95rem; }
 .aw-help { margin: 0; text-align: center; font-size: .8rem; color: #d9bf98; line-height: 1.45; }
+
+/* ---------- Ramsès : désert et pyramides ---------- */
+body[data-game="ramses"] { background: radial-gradient(70% 50% at 50% 0%, #c98f3d 0%, transparent 75%), #5b3516; }
+.theme-ramses { --ink: #fdf1d6; --muted: #e6cc9a; --brass: #f2c14e; --on-brass: #3b2108; --line: rgba(253, 241, 214, .3); --plate: rgba(0, 0, 0, .25); color: var(--ink); }
+.theme-ramses .brand h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; text-transform: none; letter-spacing: .01em; }
+.theme-ramses .brand small { font-family: "Playfair Display", Georgia, serif; text-transform: none; letter-spacing: 0; color: #e6cc9a; }
+.theme-ramses .btn { background: rgba(0, 0, 0, .3); border: 1px solid rgba(253, 241, 214, .4); color: var(--ink); border-radius: 999px; }
+.theme-ramses .btn.primary { background: #f2c14e; color: #3b2108; border-color: #f2c14e; font-weight: 700; }
+.rm-wrap { width: min(100%, 560px); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 24px; }
+.rm-top { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; align-items: stretch; }
+.rm-score { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(253, 241, 214, .2); }
+.rm-score span { font-size: .8rem; color: #e6cc9a; } .rm-score b { font: 800 1.7rem Georgia, serif; color: #f2c14e; } .rm-score small { font-size: .7rem; color: #e6cc9a; }
+.rm-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; border-radius: 14px; background: linear-gradient(180deg, #fff4d6, #f0d9a2); color: #3b2108; border: 2px solid #f2c14e; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); text-align: center; }
+.rm-card small { font-size: .7rem; opacity: .8; } .rm-card b { font-size: .85rem; } .rm-card em { font-style: normal; color: #c98f1d; letter-spacing: 2px; }
+.rm-want { font-size: 2.4rem; line-height: 1; }
+.rm-board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 6px; border-radius: 14px; background: #3b2108; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .6), 0 8px 20px rgba(0, 0, 0, .5); }
+.rm-cell { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; background: radial-gradient(circle at 50% 40%, #6b4217, #4a2c10); display: grid; place-items: center; overflow: hidden; cursor: default; }
+.rm-cell.can { cursor: pointer; box-shadow: 0 0 0 2px #f2c14e; }
+.rm-cell.hole { background: radial-gradient(circle at 50% 40%, #2a1606, #442912); }
+.rm-cell.hole.tre { background: radial-gradient(circle at 50% 40%, #fff4d6, #e8c068); box-shadow: 0 0 12px #f2c14e; }
+.rm-tre { font-size: clamp(1.1rem, 6vw, 2rem); line-height: 1; animation: rmPop .35s ease-out; }
+@keyframes rmPop { from { transform: scale(.3) rotate(-30deg); opacity: 0; } }
+.rm-pyr { position: absolute; inset: 6%; display: block; clip-path: polygon(50% 4%, 98% 92%, 2% 92%); }
+.rm-pyr u { position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 50% 100%); background: rgba(0, 0, 0, .25); }
+.rm-pyr.c0 { background: linear-gradient(180deg, #ffe08a, #e0a928); } .rm-pyr.c1 { background: linear-gradient(180deg, #ff8f7a, #c2402b); } .rm-pyr.c2 { background: linear-gradient(180deg, #8fc1ff, #2c63b8); }
+.rm-cell.slid .rm-pyr { animation: rmSlide .22s ease-out; }
+@keyframes rmSlide { from { transform: translate(calc(var(--dx, 0) * 100%), calc(var(--dy, 0) * 100%)); } }
+.rm-msg { min-height: 1.3em; margin: 0; text-align: center; color: #f2c14e; font-size: .95rem; }
+.rm-help { margin: 0; text-align: center; font-size: .8rem; color: #e6cc9a; line-height: 1.45; }

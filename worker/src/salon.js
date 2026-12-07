@@ -7,7 +7,7 @@ const EXPIRY_MS = 24 * 60 * 60 * 1000;
 const PROPOSAL_MS = 60 * 1000;
 const COOLDOWN_MS = 8 * 1000;
 const MAX_CHAT = 200;
-const GAMES = ['amiral', 'morpion', 'c4', 'dames', 'mastermind', 'memory', 'pendu', 'des', 'dominos', 'awale'];
+const GAMES = ['amiral', 'morpion', 'c4', 'dames', 'mastermind', 'memory', 'pendu', 'des', 'dominos', 'awale', 'ramses'];
 const CODE_RE = /^[A-HJKMNP-Z2-9]{5}$/;
 
 export class SalonRoom extends DurableObject {
