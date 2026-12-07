@@ -10,48 +10,45 @@ function observe(v) {
   if (v.log.length < cursor) { known = new Map(); cursor = 0; }
   for (; cursor < v.log.length; cursor++) known.set(v.log[cursor].h, v.log[cursor].t);
 }
-function path(state, from, goal, target) {
+function path(state, from, goal, target, risky) {
   // Plus court chemin du trou vide jusqu'à `goal`, sans passer par un trou dont on sait qu'il cache un mauvais trésor.
+  // Renvoie le premier trou à vider et la longueur du chemin.
   if (goal === from) return null;
-  const prev = new Map([[from, -1]]), q = [from];
+  const prev = new Map([[from, -1]]), dist = new Map([[from, 0]]), q = [from];
   while (q.length) {
     const h = q.shift();
     if (h === goal) break;
     for (const nb of neighbors(h)) {
       if (prev.has(nb)) continue;
       const k = known.get(nb);
-      if (nb !== goal && k !== undefined && k >= 0 && k !== target) continue;
-      prev.set(nb, h); q.push(nb);
+      if (!risky && nb !== goal && k !== undefined && k >= 0 && k !== target) continue;
+      prev.set(nb, h); dist.set(nb, dist.get(h) + 1); q.push(nb);
     }
   }
   if (!prev.has(goal)) return null;
   let h = goal; while (prev.get(h) !== from) h = prev.get(h);
-  return h;
+  return { step: h, d: dist.get(goal) };
 }
 function aiMove(state, level) {
   const lm = rules.legalMoves(state), target = state.deck[0].t;
   const forget = { easy: .5, medium: .2, hard: 0 }[level] ?? .2;
   if (state.slides === 0) for (const k of [...known.keys()]) if (Math.random() < forget) known.delete(k);
   if (level === 'easy' && Math.random() < .3) return lm[Math.floor(Math.random() * lm.length)];
+  const best = (goals, risky) => {                        // le but le plus proche (longueur du chemin), le premier pas pour l'atteindre
+    let pick = null;
+    for (const g of goals) { const r = path(state, state.empty, g, target, risky); if (r && (!pick || r.d < pick.d)) pick = r; }
+    return pick;
+  };
   const goals = [];
   for (const [h, t] of known) if (t === target && h !== state.empty) goals.push(h);
-  let step = null;
-  for (const g of goals) { const s = path(state, state.empty, g, target); if (s !== null) { step = s; break; } }
-  if (step === null) {                                    // le trésor n'est pas repéré : on explore les trous inconnus
-    const unknown = [...Array(N).keys()].filter(h => !known.has(h));
-    let best = null, bl = 1e9;
-    for (const g of unknown) {
-      const s = path(state, state.empty, g, target); if (s === null) continue;
-      const d = Math.abs((g % W) - (state.empty % W)) + Math.abs(Math.floor(g / W) - Math.floor(state.empty / W));
-      if (d < bl) { bl = d; best = s; }
-    }
-    step = best;
-  }
-  if (step === null) {
+  const unknown = [...Array(N).keys()].filter(h => !known.has(h));
+  let r = best(goals) || best(unknown);                    // trésor repéré, sinon on explore les trous inconnus
+  if (!r) r = best(goals, true) || best(unknown, true);    // chemin barré par de mauvais trésors : tant pis, on perd le tour
+  if (!r) {
     const safe = lm.filter(m => { const k = known.get(m.slide); return k === undefined || k < 0 || k === target; });
     return (safe.length ? safe : lm)[Math.floor(Math.random() * (safe.length || lm.length))];
   }
-  return { slide: step };
+  return { slide: r.step };
 }
 
 /* ---------- Écran ---------- */
