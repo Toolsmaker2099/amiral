@@ -1154,3 +1154,68 @@ body[data-game="ramses"] { background: radial-gradient(70% 50% at 50% 0%, #c98f3
 .rm-rules { font-size: .82rem; color: #e6cc9a; line-height: 1.45; }
 .rm-rules summary { cursor: pointer; color: #f2c14e; font-weight: 700; }
 .rm-rules p { margin: 8px 0; }
+
+/* ---------- Dessiné c'est gagné : papier et feutres ---------- */
+body[data-game="dessin"] { background: radial-gradient(60% 40% at 50% 0%, #fff9dc 0%, transparent 80%), #ffe9a8; }
+.theme-dessin { --ink: #1f2a44; --muted: #5b6585; --brass: #2a9fd6; --on-brass: #fff; --line: rgba(31, 42, 68, .25); --plate: rgba(255, 255, 255, .75); color: var(--ink); }
+.theme-dessin .brand h1 { font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", system-ui, sans-serif; font-weight: 800; text-transform: none; letter-spacing: 0; color: #1f2a44; }
+.theme-dessin .brand h1 span { color: #e63946; }
+.theme-dessin .brand small { text-transform: none; letter-spacing: 0; color: #5b6585; }
+.theme-dessin .btn { background: #fff; border: 2px solid #1f2a44; color: #1f2a44; border-radius: 12px; box-shadow: 0 2px 0 #1f2a44; }
+.theme-dessin .btn.primary { background: #2a9fd6; color: #fff; border-color: #1f2a44; font-weight: 700; }
+.theme-dessin .back-btn { color: #1f2a44; }
+.theme-dessin .plate, .theme-dessin .panel { background: rgba(255, 255, 255, .75); border: 2px solid #1f2a44; border-radius: 14px; color: #1f2a44; }
+.theme-dessin .gk-status { color: #1f2a44; }
+.theme-dessin .gk-score .sc { color: #1f2a44; }
+.dg { width: min(100%, 560px); margin: 0 auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
+.dg-head { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: .88rem; }
+.dg-pts { display: flex; gap: 12px; } .dg-pts b { font-size: 1.1rem; color: #e63946; }
+.dg-timer { position: relative; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, .8); border: 2px solid #1f2a44; overflow: hidden; }
+.dg-timer[hidden] { display: none; }
+.dg-timer i { position: absolute; inset: 0 auto 0 0; width: 100%; background: #43aa8b; transition: width .3s linear; }
+.dg-timer i.low { background: #e63946; }
+.dg-timer b { position: absolute; right: 8px; top: 0; font-size: .72rem; line-height: 14px; }
+.dg-word { margin: 0; min-height: 2rem; text-align: center; font-size: 1.1rem; }
+.dg-word b { font-size: 1.35rem; color: #e63946; text-transform: uppercase; letter-spacing: .06em; }
+.dg-mask { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.dg-mask i { min-width: 1.2em; height: 1.7em; border-bottom: 3px solid #1f2a44; font: 800 1.3rem system-ui, sans-serif; font-style: normal; text-align: center; text-transform: uppercase; line-height: 1.5em; }
+.dg-mask i.sp { border: 0; min-width: .6em; }
+.dg-board { position: relative; border: 3px solid #1f2a44; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 4px 0 #1f2a44; }
+.dg-board canvas { display: block; width: 100%; aspect-ratio: 4 / 3; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dg-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: rgba(255, 249, 220, .94); text-align: center; }
+.dg-over[hidden] { display: none; }
+.dg-over p { margin: 0; font-weight: 700; }
+.dg-pick { width: min(100%, 300px); padding: 10px 14px; border: 2px solid #1f2a44; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #1f2a44; font: 700 1.1rem system-ui, sans-serif; color: #1f2a44; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.dg-pick small { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: #5b6585; font-weight: 600; }
+.dg-pick:active { transform: translateY(2px); box-shadow: 0 1px 0 #1f2a44; }
+.dg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; }
+.dg-tools[hidden], .dg-guess[hidden], .dg-banner[hidden] { display: none; }
+.dg-pal { display: flex; flex-wrap: wrap; gap: 5px; }
+.dg-sw { width: 27px; height: 27px; border-radius: 50%; border: 2px solid #1f2a44; background: var(--c); cursor: pointer; padding: 0; }
+.dg-sw.eraser { background: #fff repeating-linear-gradient(45deg, transparent 0 4px, #ccd 4px 6px); }
+.dg-sw[aria-checked="true"], .dg-w[aria-checked="true"] { outline: 3px solid #2a9fd6; outline-offset: 2px; }
+.dg-wid { display: flex; gap: 5px; }
+.dg-w { width: 34px; height: 30px; border-radius: 8px; border: 2px solid #1f2a44; background: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.dg-w i { width: var(--s); height: var(--s); border-radius: 50%; background: #1f2a44; }
+.dg-tools .btn { padding: 6px 10px; font-size: .85rem; }
+.dg-guess { display: flex; gap: 8px; padding: 8px; }
+.dg-guess input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid #1f2a44; border-radius: 10px; font: 600 1rem system-ui, sans-serif; background: #fff; color: #1f2a44; }
+.dg-banner { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; border: 2px solid #1f2a44; font-weight: 700; text-align: center; }
+.dg-banner.good { background: #c8f2dc; } .dg-banner.bad { background: #ffd3d3; }
+.dg-count { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1f2a44; color: #fff; font-size: .85rem; }
+.dg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-list li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 2px solid #1f2a44; font-size: .88rem; }
+.dg-list li.close { background: #ffe8a3; } .dg-list li.ok { background: #c8f2dc; font-weight: 700; }
+/* Écran compact : le dessin et la saisie doivent tenir sans défiler. */
+.theme-dessin .gk-wrap .gk-status:not(.over) { display: none; }
+.theme-dessin .gk-wrap:has(.gk-status:not(.over)) .gk-score { display: none; }
+.theme-dessin .netbar:has(.chip.ok) .net-code, .theme-dessin .netbar:has(.chip.ok) .copy-btn { display: none; }
+.theme-dessin .netbar:has(.chip.ok) { padding: 6px 10px; flex-direction: row; align-items: center; gap: 8px; }
+.theme-dessin .top { padding-bottom: 4px; }
+.theme-dessin .modes { display: none; }
+.theme-dessin .top { margin-bottom: 4px; }
+.theme-dessin .brand small { display: none; }
+.theme-dessin .netbar:has(.chip.ok) .net-actions { margin-left: auto; }
+.theme-dessin .netbar:has(.chip.ok) .net-actions .btn { padding: 5px 12px; }
+.dg-board { width: min(100%, max(260px, calc((100svh - 390px) * 1.333))); margin: 0 auto; }
+.dg-head { margin-top: 0; }

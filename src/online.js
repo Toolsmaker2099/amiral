@@ -29,7 +29,7 @@ export const savedOnline = game => sessionFor(game).saved();
 export const CODE_RE = /^[A-HJKMNP-Z2-9]{5}$/;
 export const normalizeCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-export function createOnline({ onState, onError, onStatus, game = 'amiral' }) {
+export function createOnline({ onState, onError, onStatus, onLive, game = 'amiral' }) {
   let net = null;
   const session = sessionFor(game), base = game === 'amiral' ? 'rooms' : game === 'morpion' ? 'morpion' : 'g/' + game;
 
@@ -48,6 +48,7 @@ export function createOnline({ onState, onError, onStatus, game = 'amiral' }) {
       if (!net || net.ws !== ws) return;
       let m; try { m = JSON.parse(e.data); } catch { return; }
       if (m.t === 'state') onState(m);
+      else if (m.t === 'live') onLive?.(m.m);
       else if (m.t === 'error') {
         if (m.code === 'full' || m.code === 'gone') { stop(); session.clear(); }
         onError(m);

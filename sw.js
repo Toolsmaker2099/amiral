@@ -2,7 +2,7 @@
 // Mise à jour silencieuse : à chaque ouverture, les fichiers du jeu sont revalidés
 // auprès du serveur (sans attendre le cache HTTP de GitHub Pages) ; le cache ne sert
 // que hors ligne. Aucun message n'est jamais affiché au joueur.
-const VERSION = 'amiral-v13';
+const VERSION = 'amiral-v14';
 const SHELL = [
   './',
   './index.html',
@@ -30,6 +30,9 @@ const SHELL = [
   './src/games/dominos.js',
   './src/games/awale.js',
   './src/games/ramses.js',
+  './src/games/dessin.js',
+  './shared/dessin.js',
+  './shared/dessin-mots.js',
   './src/games/c4.js',
   './src/games/dames.js',
   './src/games/mastermind.js',

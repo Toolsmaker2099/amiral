@@ -8,5 +8,6 @@ import { des } from './des.js';
 import { awale } from './awale.js';
 import { ramses } from './ramses.js';
 import { dominos } from './dominos.js';
-export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos, awale, ramses };
-export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup', 'chosen'] };
+import { dessin } from './dessin.js';
+export const RULES = { c4, dames, mastermind, memory, pendu, des, dominos, awale, ramses, dessin };
+export const OPTION_KEYS = { memory: ['big'], dames: ['capture', 'souffle'], mastermind: ['positional', 'long', 'nodup', 'chosen'], dessin: ['quick'] };

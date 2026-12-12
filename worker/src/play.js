@@ -62,7 +62,7 @@ export class PlayRoom extends DurableObject {
       score: seat === 0 ? st.score : [st.score[1], st.score[0], st.score[2]],
       opponent: { present: !!op.token, connected: this.connected(1 - seat), rematch: op.rematch, left: !!op.left, away: !!op.away },
       me: { rematch: me.rematch, away: !!me.away },
-      g: this.rules.view(st.g, seat),
+      g: this.rules.view(st.g, seat, { now: Date.now() }),
     };
   }
 
@@ -123,12 +123,22 @@ export class PlayRoom extends DurableObject {
     switch (m.t) {
       case 'move': {
         if (st.phase !== 'battle') return;
-        const ng = this.rules.apply(st.g, seat, m.m);
+        const ng = this.rules.apply(st.g, seat, m.m, { now: Date.now() });
         if (!ng) return;
         st.g = ng;
         const r = this.rules.outcome(ng);
         if (r) this.finish(r.winner);
         break;
+      }
+      case 'live': {
+        // Gestes en direct (dessin) : relayés à l'autre joueur, gardés en mémoire et enregistrés au plus toutes les 2 s.
+        if (st.phase !== 'battle' || !this.rules.live) return;
+        const r = this.rules.live(st.g, seat, m.m);
+        if (!r) return;
+        st.g = r.g;
+        for (const o of this.ctx.getWebSockets()) if (o.readyState === 1 && this.seatOf(o) === 1 - seat) try { o.send(JSON.stringify({ t: 'live', m: r.relay })); } catch {}
+        if (!this.softAt || Date.now() - this.softAt > 2000) { this.softAt = Date.now(); await this.ctx.storage.put('state', st); }
+        return;
       }
       case 'leave':
         me.left = true; me.rematch = false;

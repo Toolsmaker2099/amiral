@@ -19,7 +19,7 @@ export function createGame(P) {
   let root = null, M = null, net = null, aiTimer = null, dcTimer = null, dcShown = false;
   const q = r => root.querySelector(`[data-r="${r}"]`);
   const fresh = () => ({
-    mode: 'solo', screen: 'play',
+    mode: 'solo', screen: P.solo === 'none' ? 'lobby' : 'play',
     level: store.get(P.id + ':level') || P.defaultLevel || (P.levels && P.levels[0].id) || null,
     options: { ...(P.defaultOptions || {}), ...(store.get(P.id + ':options') || {}) },
     g: null, starter: 0, over: false, score: [0, 0, 0], online: { code: null, status: 'connecting' },
@@ -37,7 +37,7 @@ export function createGame(P) {
         <div><h1>${P.title[0]}${P.title[1] ? ` <span>${P.title[1]}</span>` : ''}</h1><small>${P.tagline}</small></div>
       </div>
       <div class="modes" role="tablist" aria-label="Mode de jeu">
-        <button type="button" role="tab" data-r="solo">Solo</button>
+        <button type="button" role="tab" data-r="solo"${P.solo === 'none' ? ' hidden' : ''}>Solo</button>
         <button type="button" role="tab" data-r="online">En ligne</button>
       </div>
     </header>
@@ -95,7 +95,7 @@ export function createGame(P) {
       </div>
     </section>`;
     document.body.appendChild(root);
-    P.mount(q('stage'), { play: userPlay, rerender: () => M && render() });
+    P.mount(q('stage'), { play: userPlay, rerender: () => M && render(), send: m => online() && net.send(m) });
     wire();
   }
 
@@ -242,7 +242,7 @@ export function createGame(P) {
   function initNet() {
     if (net) return;
     net = Object.assign(createOnline({
-      game: P.id, onState: onServerState, onError: onServerError,
+      game: P.id, onState: onServerState, onError: onServerError, onLive: m => { if (M && M.mode === 'online') P.live?.(m); },
       onStatus: s => { if (M.mode !== 'online') return; M.online.status = s; render(); },
     }), { state: null, watching: null, bgState: null });
   }
@@ -380,7 +380,7 @@ export function createGame(P) {
       const go = fn => { fn(); window.dispatchEvent(new CustomEvent('tc:open', { detail: 'hub' })); };
       const leave = () => {
         clearTimeout(aiTimer);
-        if (online()) quitToHome(); else { M = Object.assign(fresh(), { level: M.level }); newRound(); }
+        if (online()) quitToHome(); else { M = Object.assign(fresh(), { level: M.level }); if (P.solo === 'none') render(); else newRound(); }
       };
       if (!inRound) return go(leave);
       showToast({ key: 'leave', kind: 'bad', title: 'Quitter la partie en cours ?', text: 'Votre adversaire gagnera par abandon.',
