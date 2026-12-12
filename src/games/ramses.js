@@ -124,7 +124,8 @@ export default {
   id: 'ramses', theme: 'ramses', rules, solo: 'ai',
   title: ['Ramsès', 'II'], tagline: 'Où sont cachés les trésors ?',
   levels: [{ id: 'easy', label: 'Facile' }, { id: 'medium', label: 'Moyen' }, { id: 'hard', label: 'Fort' }], defaultLevel: 'medium',
-  aiMove, observe, aiDelay: v => (v.mode === 'duel' ? 900 : 750),
+  aiMove, observe, // Laisse le temps de mémoriser : 3 s après le coup du joueur, puis 2 s entre deux glissements de l'ordinateur.
+  aiDelay: v => (v.last && v.last.me ? 3000 : 2000),
   reset() { known = new Map(); cursor = 0; seenRot = 0; prevSig = ''; prevRot = 0; },
   mount(stage, a) {
     api = a;
