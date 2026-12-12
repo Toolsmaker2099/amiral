@@ -1219,3 +1219,5 @@ body[data-game="dessin"] { background: radial-gradient(60% 40% at 50% 0%, #fff9d
 .theme-dessin .netbar:has(.chip.ok) .net-actions .btn { padding: 5px 12px; }
 .dg-board { width: min(100%, max(260px, calc((100svh - 390px) * 1.333))); margin: 0 auto; }
 .dg-head { margin-top: 0; }
+.rm-cell.hole::after { content: none; }
+.rm-cell.hole { display: grid; }
